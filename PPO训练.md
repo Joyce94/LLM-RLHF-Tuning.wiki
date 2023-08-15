@@ -75,6 +75,3 @@ accelerate launch --config_file default_config.yaml run_ppo_with_peft.py \
 - `--extra_warmup_steps_ratio`: 对pretrain loss权重系数使用warmup策略
 
 
-### 使用指南
-##### chinese alpaca model
-- 下载地址：[Chinese-alpaca-7B](https://github.com/ymcui/Chinese-LLaMA-Alpaca)

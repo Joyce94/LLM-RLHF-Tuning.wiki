@@ -81,8 +81,7 @@ accelerate launch --config_file default_config.yaml run_ppo_with_peft.py \
 
 ### 分布式训练
 通过`accelerate config`命令配置
-##### 不使用deepspeed
-accelerate调用deepspeed，只支持一个模型和一个优化器
+##### 不使用deepspeed(accelerate如果调用deepspeed，只支持一个模型和一个优化器)
 `default_config.yaml`示例
 ```
 compute_environment: LOCAL_MACHINE

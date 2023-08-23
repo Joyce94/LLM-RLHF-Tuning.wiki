@@ -51,6 +51,7 @@ accelerate launch --config_file default_config.yaml run_dpo_with_peft.py \
 - `--model_name_or_path`: 微调模型地址
 - `--dpo_beta`: loss中的beta权重
 
+
 #### 分布式训练
 通过`accelerate config`命令配置
 `default_config.yaml`内容如下

@@ -64,7 +64,7 @@ accelerate launch --config_file default_config.yaml run_ppo_with_peft.py \
     --torch_dtype float16 \
     --fp16
 ```
-#### 参数介绍
+### 参数介绍
 - `--model_type`: 选择base模型类型，目前只支持llama
 - `--sft_model_path`: sft指令微调模型地址
 - `--reward_lora_path`: 训练的奖励模型的lora模型地址

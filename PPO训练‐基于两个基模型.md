@@ -23,8 +23,8 @@ accelerate launch --config_file default_config.yaml run_ppo_with_peft.py \
     --reward_lora_path ${reward_lora_path} \
     --dataset_dir ${dataset_dir} \
     --extra_dataset_dir ${extra_dataset_dir} \
-    --per_device_train_batch_size 2 \
-    --per_device_mini_train_batch_size 2 \
+    --per_device_train_batch_size 1 \
+    --per_device_mini_train_batch_size 1 \
     --gradient_accumulation_steps 8 \
     --do_train \
     --num_train_epochs 1 \
@@ -37,7 +37,7 @@ accelerate launch --config_file default_config.yaml run_ppo_with_peft.py \
     --dataloader_num_workers 16 \
     --block_size 256 \
     --max_prompt_length 256 \
-    --max_response_length 512 \
+    --max_response_length 256 \
     --output_dir ${actor_output_dir} \
     --critic_output_dir ${critic_output_dir} \
     --actor_lora_rank 64 \
@@ -52,16 +52,15 @@ accelerate launch --config_file default_config.yaml run_ppo_with_peft.py \
     --gamma 1 \
     --lam 0.95 \
     --kl_penalty_beta 0.02 \
-    --use_last_reward \
-    --reward_score_clip 10 \
+    --kl_penalty_method "abs" \
     --value_clip 0.2 \
     --ratio_clip 0.2 \
     --actor_loss_weight 1 \
     --critic_loss_weight 1 \
     --extra_loss_weight 0.2 \
     --extra_warmup_steps_ratio 0.2 \
-    --entropy_beta 0.0 \
-    --kl_loss_alpha 0.0 \
+    --entropy_beta 1.0 \
+    --use_advantage_norm \
     --report_to "wandb" \
     --torch_dtype float16 \
     --fp16
@@ -69,7 +68,7 @@ accelerate launch --config_file default_config.yaml run_ppo_with_peft.py \
 ### 参数介绍
 - `--model_type`: 选择base模型类型，目前只支持llama
 - `--template`: 选择模型相应的提示词
-- `--sft_model_path`: sft指令微调模型地址
+- `--sft_model_path`: sft指令微调合并之后的模型地址
 - `--reward_lora_path`: 训练的奖励模型的lora模型地址
 - `--actor_loss_weight`: actor模型的loss权重
 - `--critic_loss_weight`: critic模型的loss权重
